@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Clash Lanes: Professional Edition</title>
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+
+        <div id="overlay" class="overlay">
+            
+            <div id="menu-card" class="ui-card">
+                <h1 class="clash-logo">CLASH LANES</h1>
+                
+                <div id="setup-view">
+                    <input type="text" id="room-id" placeholder="ROOM CODE">
+                    <div class="menu-buttons">
+                        <button class="btn primary" onclick="initGameMode('ai')">VS COMPUTER</button>
+                        <button class="btn secondary" onclick="initGameMode('pvp')">PVP LOBBY</button>
+                    </div>
+                </div>
+
+                <div id="lobby-view" class="hidden">
+                    <h2 id="status-text">WAITING...</h2>
+                    <p class="code-display">YOUR CODE: <span id="my-code">----</span></p>
+                    <button id="start-btn" class="btn success hidden" onclick="triggerStart()">START BATTLE</button>
+                </div>
+            </div>
+
+            <div id="countdown-wrap" class="hidden">
+                <div id="countdown-timer">5</div>
+            </div>
+        </div>
+
+        <div id="result-overlay" class="overlay hidden">
+            <div class="ui-card result-popup">
+                <h1 id="result-title" class="clash-logo">VICTORY</h1>
+                <button class="btn success" onclick="location.reload()">PLAY AGAIN</button>
+            </div>
+        </div>
+
+        <div id="hud" class="hidden">
+            <div class="resource-container">
+                <div class="elixir-bar-bg">
+                    <div id="elixir-fill" class="elixir-fill"></div>
+                </div>
+                <div id="elixir-count" class="elixir-val">0</div>
+            </div>
+
+            <div class="card-deck">
+                <div class="card" onclick="requestDeploy(1)" data-cost="2">
+                    <div class="cost-badge">2</div>👺
+                </div>
+                <div class="card" onclick="requestDeploy(2)" data-cost="3">
+                    <div class="cost-badge">3</div>🏹
+                </div>
+                <div class="card" onclick="requestDeploy(3)" data-cost="5">
+                    <div class="cost-badge">5</div>😈️
+                </div>
+                <div class="card" onclick="requestDeploy(4)" data-cost="7">
+                    <div class="cost-badge">7</div>🧙
+                </div>
+                <div class="card" onclick="requestDeploy(5)" data-cost="10">
+                    <div class="cost-badge">10</div>🐉
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

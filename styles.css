@@ -1,0 +1,173 @@
+:root {
+    --gold: #f3cf44;
+    --gold-dark: #b58300;
+    --elixir: #bd00ff;
+    --elixir-light: #e066ff;
+    --panel: rgba(15, 15, 15, 0.9);
+    --border-main: #5d3a1a;
+    --bg-grass: #2d5a27;
+}
+
+body, html { 
+    margin: 0; padding: 0; width: 100%; height: 100%; 
+    overflow: hidden; background: #1a1a1a; 
+    font-family: 'Arial Black', Gadget, sans-serif;
+    touch-action: manipulation; /* Prevents double-tap zoom on mobile */
+}
+
+#game-container { 
+    position: relative; 
+    width: 100vw; 
+    height: 100vh; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    background: var(--bg-grass);
+    background-image: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+    background-size: 30px 30px; /* Subtle grass texture grid */
+}
+
+canvas { 
+    display: block; 
+    width: 100%; 
+    height: 100%; 
+    object-fit: contain; /* Keeps game ratio on large screens */
+}
+
+/* --- OVERLAY LAYERS --- */
+.overlay { 
+    position: absolute; inset: 0; background: rgba(0,0,0,0.85); 
+    display: flex; justify-content: center; align-items: center; z-index: 1000; 
+    backdrop-filter: blur(8px);
+}
+
+.ui-card { 
+    background: linear-gradient(135deg, #e3c193 0%, #c4a47a 100%); 
+    border: 6px solid var(--border-main); 
+    border-radius: 24px; 
+    padding: 2rem; 
+    text-align: center; 
+    width: 90%; 
+    max-width: 420px;
+    box-shadow: 0 12px 0 #3a2410, 0 20px 40px rgba(0,0,0,0.6);
+}
+
+.clash-logo { 
+    color: var(--gold); 
+    font-size: clamp(1.8rem, 8vw, 2.5rem); /* Responsive font size */
+    margin: 0 0 20px 0;
+    letter-spacing: 2px;
+    text-shadow: 3px 3px 0 #000, -1px -1px 0 #000, 4px 6px 10px rgba(0,0,0,0.5);
+}
+
+/* --- COUNTDOWN --- */
+#countdown-wrap {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2000; text-align: center;
+    pointer-events: none;
+}
+
+#countdown-timer {
+    font-size: clamp(6rem, 25vw, 12rem);
+    color: var(--gold);
+    text-shadow: 0 0 30px rgba(0,0,0,0.9), 8px 8px 0 #000;
+    animation: pulse 1s infinite;
+}
+
+/* --- BUTTONS & INPUT --- */
+.btn { 
+    padding: 16px 24px; border-radius: 14px; border: none; font-weight: 900; 
+    cursor: pointer; text-transform: uppercase; margin: 8px;
+    box-shadow: 0 5px 0 rgba(0,0,0,0.4);
+    transition: transform 0.1s, box-shadow 0.1s;
+    font-size: 0.9rem;
+}
+
+.btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,0.4); }
+
+.btn.primary { background: linear-gradient(#ffd700, #b58300); color: #3a2410; }
+.btn.secondary { background: linear-gradient(#4da1ff, #2178d1); color: white; }
+.btn.success { background: linear-gradient(#56eb5b, #2a9d2d); color: white; }
+
+input { 
+    width: 85%; padding: 14px; border-radius: 10px; 
+    border: 3px solid var(--border-main); 
+    margin-bottom: 20px; text-align: center; 
+    background: rgba(255,255,255,0.9);
+    font-size: 1rem;
+}
+
+/* --- HUD (RESPONSIVE) --- */
+#hud { 
+    position: absolute; bottom: 20px; width: 100%; 
+    display: flex; flex-direction: column; align-items: center; 
+    pointer-events: none; z-index: 500;
+}
+
+.resource-container { 
+    display: flex; align-items: center; gap: 12px; margin-bottom: 12px; 
+    background: var(--panel); 
+    padding: 8px 20px; 
+    border-radius: 40px;
+    border: 2px solid rgba(255,255,255,0.1);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.elixir-bar-bg { width: clamp(150px, 40vw, 250px); height: 16px; background: #000; border-radius: 8px; overflow: hidden; }
+.elixir-fill { 
+    height: 100%; background: linear-gradient(90deg, var(--elixir-light), var(--elixir)); 
+    box-shadow: 0 0 10px var(--elixir);
+}
+
+.card-deck { 
+    display: flex; 
+    gap: 10px; 
+    pointer-events: auto; 
+    padding: 0 10px;
+}
+
+.card { 
+    width: clamp(55px, 15vw, 80px); 
+    height: clamp(75px, 20vw, 105px); 
+    background: #8d6e63; border: 3px solid var(--gold); 
+    border-radius: 12px; position: relative; cursor: pointer; 
+    display: flex; align-items: center; justify-content: center; 
+    font-size: clamp(1.5rem, 6vw, 2.5rem);
+    box-shadow: 0 6px #3a2410;
+    transition: transform 0.1s;
+}
+
+.card:hover:not(.locked) { transform: translateY(-5px); }
+.card.locked { filter: grayscale(1) brightness(0.4); cursor: not-allowed; border-color: #444; }
+
+.cost-badge { 
+    position: absolute; top: -10px; left: -10px; 
+    background: var(--elixir); color: white; 
+    border: 2px solid white; border-radius: 50%; 
+    width: 28px; height: 28px; 
+    display: grid; place-items: center; 
+    font-size: 13px; font-weight: 900;
+}
+
+/* --- MOBILE SPECIFIC FIXES --- */
+@media (max-width: 600px) {
+    .ui-card { padding: 20px; }
+    .card-deck { gap: 6px; }
+    .card { border-width: 2px; box-shadow: 0 4px #3a2410; }
+    .resource-container { padding: 4px 12px; }
+}
+
+/* --- DESKTOP STYLING --- */
+@media (min-width: 1024px) {
+    #game-container { background-size: 60px 60px; }
+    .card:hover { transform: scale(1.05) translateY(-5px); }
+}
+
+.hidden { display: none !important; }
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.15); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
